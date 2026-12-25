@@ -70,6 +70,7 @@ jobs:
   terraform-apply-destroy:
     runs-on: ubuntu-latest
     environment: test
+    needs: terraform-plan-destroy
     steps:
       - uses: trstringer/manual-approval@v1
         with:
