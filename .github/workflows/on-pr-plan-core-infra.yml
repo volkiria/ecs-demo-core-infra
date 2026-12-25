@@ -11,7 +11,6 @@ env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 jobs:
   terraform-validate:
-    if: ${{ github.repository == 'octo-org/octo-repo-prod' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
