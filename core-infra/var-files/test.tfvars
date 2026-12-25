@@ -1,4 +1,4 @@
-region           = "us-east-1"
+region           = "eu-west-1"
 environment      = "test"
 environment_type = "nonprod"
 application      = "core-infra"
