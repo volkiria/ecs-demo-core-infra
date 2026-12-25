@@ -89,6 +89,7 @@ jobs:
           role-session-name: pr-test-session
           aws-region: ${{ vars.AWS_REGION }}
       - name: Terraform Plan
+        id: tf-plan
         uses: dflook/terraform-plan@v3.1.3
         with:
           path: core-infra
