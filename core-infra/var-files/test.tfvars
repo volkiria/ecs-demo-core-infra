@@ -51,7 +51,6 @@ vpcs = {
       subnet_cidr        = "10.100.7.0/24"
       default_gateway    = "nat"
     }
-  }
     tags = { "Application" = "core-infra" }
   }
 }
