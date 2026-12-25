@@ -63,7 +63,6 @@ jobs:
         with:
           secret: ${{ github.TOKEN }}
           approvers: volkiria
-      - uses: actions/checkout@v6
       - name: Terraform Apply
         uses: dflook/terraform-apply@v3.1.3
         with:
