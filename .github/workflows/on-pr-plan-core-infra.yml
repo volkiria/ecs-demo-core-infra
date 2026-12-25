@@ -53,9 +53,9 @@ jobs:
       - name: Terraform Plan
         uses: dflook/terraform-plan@v3.1.3
         with:
-          path: core-infra
-          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
-          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+          path: ${{ env.GITHUB_WORKSPACE }}/core-infra
+          var_file: ${{ env.GITHUB_WORKSPACE }}/core-infra/var-files/${{ vars.ENV }}.tfvars
+          backend_config_file: ${{ env.GITHUB_WORKSPACE }}/core-infra/var-files/${{ vars.ENV }}.backend.tfvars
           destroy: true
   terraform-apply-destroy:
     runs-on: ubuntu-latest
@@ -69,7 +69,7 @@ jobs:
       - name: Terraform Apply
         uses: dflook/terraform-apply@v3.1.3
         with:
-          path: core-infra
-          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
-          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+          path: ${{ env.GITHUB_WORKSPACE }}/core-infra
+          var_file: ${{ env.GITHUB_WORKSPACE }}/core-infra/var-files/${{ vars.ENV }}.tfvars
+          backend_config_file: ${{ env.GITHUB_WORKSPACE }}/core-infra/var-files/${{ vars.ENV }}.backend.tfvars
           plan_path: ${{ steps.tf-plan.outputs.plan_path }}
