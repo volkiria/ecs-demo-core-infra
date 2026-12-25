@@ -1,7 +1,7 @@
 name: on-pr-plan-core-infra
 run-name: On PR Execute Terraform Plan
 on:
-  pull-request:
+  pull_request:
     paths:
       - 'core-infra/**'
 permissions:
