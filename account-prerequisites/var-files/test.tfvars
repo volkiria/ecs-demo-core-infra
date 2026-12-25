@@ -1,5 +1,5 @@
-region = "eu-west-1"
+region      = "eu-west-1"
 environment = "test"
 tags = {
-  "purpose" = "test"
+  "Purpose" = "demo"
 }
