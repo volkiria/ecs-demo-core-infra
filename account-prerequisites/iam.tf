@@ -25,7 +25,7 @@ resource "aws_iam_role" "github_role" {
         Condition = {
           "StringLike" = {
             "${local.github_oidc_url}:aud" = ["sts.amazonaws.com"],
-            "${local.github_oidc_url}:sub" = ["repo:volkiria@49993933/ecs-demo-core-infra@1511437809"]
+            "${local.github_oidc_url}:sub" = ["repo:volkiria@49993933/ecs-demo-core-infra@1511437809:*"]
           }
         }
       },
