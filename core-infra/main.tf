@@ -3,7 +3,7 @@ module "vpc" {
   for_each = var.vpcs
 
   region                   = var.region
-  vpc_name                 = "${each.value.vpc_base_name}-${var.environment}"
+  vpc_name                 = "${var.environment}-${each.value.vpc_base_name}-vpc"
   vpc_cidr                 = each.value.vpc_cidr
   public_subnets           = each.value.public_subnets
   private_subnets          = each.value.private_subnets
