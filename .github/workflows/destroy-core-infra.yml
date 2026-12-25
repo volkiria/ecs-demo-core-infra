@@ -17,10 +17,6 @@ jobs:
     environment: test
     steps:
       - uses: actions/checkout@v6
-#      - name: Terraform Validate
-#        uses: dflook/terraform-validate@v3.1.3
-#        with:
-#          path: core-infra
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
