@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: test-plan
     outputs:
-      - tfplan_path: ${{ steps.tf-plan.outputs.plan_path }}
+      tfplan_path: ${{ steps.tf-plan.outputs.plan_path }}
     steps:
       - uses: actions/checkout@v6
       - name: Configure aws credentials
