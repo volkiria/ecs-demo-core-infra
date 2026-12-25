@@ -56,17 +56,6 @@ jobs:
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
           destroy: true
-      - uses: trstringer/manual-approval@v1
-        with:
-          secret: ${{ github.TOKEN }}
-          approvers: volkiria
-      - name: Terraform Apply
-        uses: dflook/terraform-apply@v3.1.3
-        with:
-          path: core-infra
-          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
-          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-          plan_path: ${{ steps.tf-plan.outputs.plan_path }}
   terraform-apply-destroy:
     runs-on: ubuntu-latest
     environment: test
