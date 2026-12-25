@@ -38,6 +38,18 @@ vpcs = {
         subnet_cidr        = "10.100.5.0/24"
         default_gateway    = "nat"
       }
+      "lambda-a-1" = {
+        az                 = "a"
+        subnet_name_suffix = "lambda"
+        subnet_cidr        = "10.100.6.0/24"
+        default_gateway    = "nat"
+      }
+      "lambda-b-1" = {
+        az                 = "b"
+        subnet_name_suffix = "lambda"
+        subnet_cidr        = "10.100.7.0/24"
+        default_gateway    = "nat"
+      }
     }
     tags = { "Application" = "core-infra" }
   }
