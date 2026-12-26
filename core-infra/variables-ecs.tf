@@ -36,7 +36,7 @@ variable "ecs_exec" {
   }
 
   validation {
-    condition     = var.ecs_exec.logging != "OVERRIDE" || var.ecs_exec.kms_key_id != null
+    condition     = var.ecs_exec.logging != "OVERRIDE" || var.ecs_exec.kms_key_id != null || var.ecs_exec_kms_key_alias != null
     error_message = "CONFIG_ERROR: With logging type defined as 'OVERRIDE' The KMS key ID should be provided to encrypt logs"
   }
 }
