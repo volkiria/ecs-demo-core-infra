@@ -2,7 +2,10 @@ region           = "eu-west-1"
 environment      = "test"
 environment_type = "nonprod"
 application      = "core-infra"
-disable_vpces    = true
+
+# VPC
+
+disable_vpces = true
 tags = {
   "Application" = "core-infra",
   "Purpose"     = "demo"
@@ -73,3 +76,16 @@ vpcs = {
   }
 }
 
+# ECS
+
+ecs_cluster_base_name           = "core-cluster"
+container_insights              = "disabled"
+ephemeral_storage_kms_key_alias = "ecs-test-key"
+managed_storage_kms_key_alias   = "ecs-test-key"
+ecs_exec_kms_key_alias          = "ecs-test-key"
+ecs_exec = {
+  enabled           = true,
+  logging           = "OVERRIDE",
+  enable_logging_s3 = true
+  # enable_logging_cwlogs = true
+}
