@@ -72,3 +72,4 @@ vpcs = {
     tags = { "Application" = "core-infra" }
   }
 }
+
