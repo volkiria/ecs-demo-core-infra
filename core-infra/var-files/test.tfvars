@@ -2,6 +2,7 @@ region           = "eu-west-1"
 environment      = "test"
 environment_type = "nonprod"
 application      = "core-infra"
+disable_vpces    = true
 tags = {
   "Application" = "core-infra",
   "Purpose"     = "demo"
@@ -18,37 +19,54 @@ vpcs = {
         az                 = "a"
         subnet_name_suffix = "app"
         subnet_cidr        = "10.100.2.0/24"
-        default_gateway    = "nat"
+        tags               = { Dedicated = "app" }
       }
       "app-b-1" = {
         az                 = "b"
         subnet_name_suffix = "app"
         subnet_cidr        = "10.100.3.0/24"
         default_gateway    = "nat"
+        tags               = { Dedicated = "app" }
       }
       "data-a-1" = {
         az                 = "a"
         subnet_name_suffix = "data"
         subnet_cidr        = "10.100.4.0/24"
         default_gateway    = "nat"
+        tags               = { Dedicated = "data" }
       }
       "data-b-1" = {
         az                 = "b"
         subnet_name_suffix = "data"
         subnet_cidr        = "10.100.5.0/24"
         default_gateway    = "nat"
+        tags               = { Dedicated = "data" }
       }
       "lambda-a-1" = {
         az                 = "a"
         subnet_name_suffix = "lambda"
         subnet_cidr        = "10.100.6.0/24"
         default_gateway    = "nat"
+        tags               = { Dedicated = "lambda" }
       }
       "lambda-b-1" = {
         az                 = "b"
         subnet_name_suffix = "lambda"
         subnet_cidr        = "10.100.7.0/24"
         default_gateway    = "nat"
+        tags               = { Dedicated = "lambda" }
+      }
+      "vpce-a-1" = {
+        az                 = "a"
+        subnet_name_suffix = "vpce"
+        subnet_cidr        = "10.100.8.0/24"
+        tags               = { Dedicated = "vpce" }
+      }
+      "vpce-b-1" = {
+        az                 = "b"
+        subnet_name_suffix = "vpce"
+        subnet_cidr        = "10.100.9.0/24"
+        tags               = { Dedicated = "vpce" }
       }
     }
     tags = { "Application" = "core-infra" }
