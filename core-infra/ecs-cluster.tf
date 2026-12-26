@@ -7,8 +7,8 @@ module "ecs_cluster" {
   container_insights           = var.container_insights
   default_capacity_provider    = var.default_capacity_provider
   ecs_exec                     = local.ecs_exec
-  ephemeral_storage_kms_key_id = "arn:aws:kms:${var.region}:${data.aws_caller_identity.current.account_id}:alias/${var.ephemeral_storage_kms_key_alias}"
-  managed_storage_kms_key_id   = "arn:aws:kms:${var.region}:${data.aws_caller_identity.current.account_id}:alias/${var.managed_storage_kms_key_alias}"
+  ephemeral_storage_kms_key_id = data.aws_kms_key.ephemeral_storage_kms_key.arn
+  managed_storage_kms_key_id   = data.aws_kms_key.managed_storage_kms_key.arn
   tags                         = var.tags
 }
 
