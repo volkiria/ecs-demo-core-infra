@@ -1,9 +1,9 @@
-name: apply-core-infra
+name: main-apply-core-infra
 run-name: On merge to main - Execute Terraform Apply for core-infra
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'core-infra/**'
 permissions:
