@@ -2,14 +2,15 @@ region           = "eu-west-1"
 environment      = "test"
 environment_type = "nonprod"
 application      = "core-infra"
+tags = {
+  "Application"     = "core-infra",
+  "Purpose"         = "demo"
+  "EnvironmentType" = "nonprod"
+}
+
 
 # VPC
-
 disable_vpces = true
-tags = {
-  "Application" = "core-infra",
-  "Purpose"     = "demo"
-}
 
 vpcs = {
   core = {

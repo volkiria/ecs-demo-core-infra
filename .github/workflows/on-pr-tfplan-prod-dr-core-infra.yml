@@ -1,5 +1,5 @@
 name: on-pr-tf-plan-prod-dr-core-infra
-run-name: On PR - TF Plan Prod - core-infra
+run-name: On PR - TF Plan Prod DR - core-infra
 on:
   pull_request:
     branches: [ "main" ]

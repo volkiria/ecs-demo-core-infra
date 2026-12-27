@@ -1,11 +1,11 @@
 name: checkov
+run-name: Checkov - core-infra
 on:
   push:
     branches: [ "main" ]
     paths:
       - 'core-infra/**'
   pull_request:
-    branches: [ "main" ]
     paths:
       - 'core-infra/**'
   workflow_dispatch:
