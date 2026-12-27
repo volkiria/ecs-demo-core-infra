@@ -1,5 +1,5 @@
 module "ecs_cluster" {
-  source = "git::https://github.com/volkiria/tf-aws-ecs.git"
+  source = "git::https://github.com/volkiria/tf-aws-ecs.git?ref=v1.0"
 
   region                       = var.region
   cluster_name                 = "${local.ecs_cluster_name}-${var.region}"

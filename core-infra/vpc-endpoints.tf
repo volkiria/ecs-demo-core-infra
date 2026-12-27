@@ -34,6 +34,7 @@ resource "aws_vpc_security_group_ingress_rule" "core_https_from_vpc" {
 
 module "endpoints" {
   source   = "terraform-aws-modules/vpc/aws//modules/vpc-endpoints"
+  version  = "v6.9.0"
   for_each = local.vpcs_endpoints_iterator
 
   vpc_id             = module.vpc[each.key].vpc_id

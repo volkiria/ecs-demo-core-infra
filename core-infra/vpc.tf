@@ -1,5 +1,5 @@
 module "vpc" {
-  source   = "git::https://github.com/volkiria/tf-aws-vpc.git"
+  source   = "git::https://github.com/volkiria/tf-aws-vpc.git?ref=v1.0"
   for_each = var.vpcs
 
   region                   = var.region
