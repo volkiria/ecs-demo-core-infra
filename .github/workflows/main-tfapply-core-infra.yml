@@ -1,7 +1,7 @@
 name: main-tfapply-core-infra
 run-name: On push to main - Execute Terraform Apply for core-infra (all environments)
 on:
-  pull_request:
+  push:
     branches: [ "main" ]
     paths:
       - 'core-infra/**'
