@@ -9,10 +9,9 @@ data "aws_subnets" "vpce_subnets" {
   }
 }
 
-# checkov:skip=CKV2_AWS_5: The SG is attached to ENIs of VPC endpoints if those are enabled. The SG will not be created if VPCEs are disabled
 resource "aws_security_group" "vpc_endpoints_default" {
   for_each = local.vpcs_endpoints_iterator
-
+  # checkov:skip=CKV2_AWS_5: The SG is attached to ENIs of VPC endpoints if those are enabled. The SG will not be created if VPCEs are disabled
   name        = "${var.environment}-${each.value.vpc_base_name}-vpc-endpoints-default"
   description = "Allow HTTPS from within the ${each.value.vpc_base_name} VPC to use interface VPC endpoints in the same VPC"
   vpc_id      = module.vpc[each.key].vpc_id
