@@ -69,5 +69,5 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-          plan_path: core-infra
+          plan_path: ${{ github.workspace }}
           auto_approve: true
