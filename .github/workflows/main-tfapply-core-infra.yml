@@ -38,6 +38,12 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+      - name: Show plan path
+        env:
+          PLAN_PATH: ${{ steps.tfplan.outputs.plan_path }}
+        run: |
+          echo "plan_path: $PLAN_PATH"
+          ls -la "$PLAN_PATH"
       - name: Upload plan
         uses: actions/upload-artifact@v4
         with:
@@ -56,18 +62,23 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: core-infra-tfplan
-          path: core-infra
-      - name: Configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v6.3.3
-        with:
-          role-to-assume: ${{ vars.OIDC_IAM_ROLE }}
-          role-session-name: pr-test-session
-          aws-region: ${{ vars.AWS_REGION }}
-      - name: Terraform Apply
-        uses: dflook/terraform-apply@v3.1.3
-        with:
-          path: core-infra
-          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
-          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-          plan_path: ${{ github.workspace }}
-          auto_approve: true
+      - name: Show downloaded plan
+        env:
+          PLAN_PATH: ${{ steps.tfplan.outputs.plan_path }}
+        run: |
+          echo "Checking path: GITHUB_WORKSPACE"
+          ls -la "GITHUB_WORKSPACE"
+#      - name: Configure aws credentials
+#        uses: aws-actions/configure-aws-credentials@v6.3.3
+#        with:
+#          role-to-assume: ${{ vars.OIDC_IAM_ROLE }}
+#          role-session-name: pr-test-session
+#          aws-region: ${{ vars.AWS_REGION }}
+#      - name: Terraform Apply
+#        uses: dflook/terraform-apply@v3.1.3
+#        with:
+#          path: core-infra
+#          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
+#          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+#          plan_path: ${{ github.workspace }}
+#          auto_approve: true
