@@ -17,7 +17,7 @@ env:
 jobs:
   terraform-validate:
     runs-on: ubuntu-latest
-    environment: test
+    environment: test-plan
     steps:
       - uses: actions/checkout@v6
       - name: Terraform Validate
