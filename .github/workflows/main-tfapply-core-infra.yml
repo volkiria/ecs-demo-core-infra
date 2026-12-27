@@ -67,7 +67,7 @@ jobs:
           PLAN_PATH: ${{ steps.tfplan.outputs.plan_path }}
         run: |
           echo "Checking path: GITHUB_WORKSPACE"
-          ls -la "GITHUB_WORKSPACE"
+          ls -la "$GITHUB_WORKSPACE"
 #      - name: Configure aws credentials
 #        uses: aws-actions/configure-aws-credentials@v6.3.3
 #        with:
