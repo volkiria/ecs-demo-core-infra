@@ -38,12 +38,6 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-      - name: Show plan path
-        env:
-          PLAN_PATH: ${{ steps.tfplan.outputs.plan_path }}
-        run: |
-          echo "plan_path: $PLAN_PATH"
-          ls -la "$PLAN_PATH"
       - name: Upload plan
         uses: actions/upload-artifact@v4
         with:
@@ -63,12 +57,6 @@ jobs:
         with:
           name: core-infra-tfplan
           path: core-infra
-      - name: Show downloaded plan
-        env:
-          PLAN_PATH: ${{ steps.tfplan.outputs.plan_path }}
-        run: |
-          echo "Checking path: core-infra"
-          ls -la "$GITHUB_WORKSPACE/core-infra"
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
@@ -82,5 +70,4 @@ jobs:
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
           plan_path: core-infra/plan.tfplan
-#          plan_path: "${{ github.workspace }}/plan.tfplan"
           auto_approve: true
