@@ -1,0 +1,84 @@
+name: main-tfapply-core-infra
+run-name: On merge to main - Execute Terraform Apply for core-infra
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'core-infra/**'
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'core-infra/**'
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  # Lets terraform init fetch private module repos over git::https://
+  TERRAFORM_HTTP_CREDENTIALS: |
+    github.com/volkiria=x-access-token:${{ secrets.GH_PAT }}
+jobs:
+  terraform-plan:
+    runs-on: ubuntu-latest
+    environment: test-plan
+    outputs:
+      plan_path: ${{ steps.tfplan.outputs.plan_path }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ vars.OIDC_IAM_ROLE }}
+          role-session-name: pr-test-session
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Terraform Plan
+        id: tfplan
+        uses: dflook/terraform-plan@v3.1.3
+        with:
+          path: core-infra
+          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
+          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+      # The plan file can contain sensitive values: keep it only briefly
+      - name: Upload plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-infra-tfplan
+          path: ${{ steps.tfplan.outputs.plan_path }}
+          if-no-files-found: error
+          retention-days: 1
+
+  terraform-appy:
+    runs-on: ubuntu-latest
+    environment: test
+    needs: terraform-plan
+    steps:
+      - uses: actions/checkout@v6
+      # A single uploaded file is stored without its folders, so download it
+      # into the folder plan_path points to, to put it back at plan_path
+      - name: Get plan folder
+        id: plandir
+        env:
+          PLAN_PATH: ${{ needs.terraform-plan.outputs.plan_path }}
+        run: echo "dir=$(dirname "$PLAN_PATH")" >> "$GITHUB_OUTPUT"
+      - name: Download plan
+        uses: actions/download-artifact@v4
+        with:
+          name: core-infra-tfplan
+          path: ${{ steps.plandir.outputs.dir }}
+      - name: Configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ vars.OIDC_IAM_ROLE }}
+          role-session-name: pr-test-session
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Terraform Apply
+        uses: dflook/terraform-apply@v3.1.3
+        with:
+          path: core-infra
+          var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
+          backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
+          plan_path: ${{ PLAN_PATH }}
+          # The plan is approved through the test environment's protection rules
+          auto_approve: true
