@@ -1,5 +1,6 @@
 module "ecs_cluster" {
-  source = "git::https://github.com/volkiria/tf-aws-ecs.git"
+  # checkov:skip=CKV_TF_1: The versions are confirmed as an acceptable option
+  source = "git::https://github.com/volkiria/tf-aws-ecs.git?ref=v1.0"
 
   region                       = var.region
   cluster_name                 = "${local.ecs_cluster_name}-${var.region}"

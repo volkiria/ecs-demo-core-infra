@@ -1,0 +1,33 @@
+name: on-pr-tf-plan-prod-core-infra
+run-name: On PR - TF Plan Prod - core-infra
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'core-infra/**'
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  # Lets terraform init fetch private module repos over git::https://
+  TERRAFORM_HTTP_CREDENTIALS: |
+    github.com/volkiria=x-access-token:${{ secrets.GH_PAT }}
+jobs:
+  terraform-validate:
+    runs-on: ubuntu-latest
+    environment: prod-plan
+    steps:
+      - name: Terraform Plan - Prod
+        run: |
+          echo "This step will be replaces with terraform validate for the $ENV environment"
+  terraform-plan:
+    runs-on: ubuntu-latest
+    environment: prod-plan
+    needs: terraform-validate
+    steps:
+      - name: Terraform Plan - Prod
+        run: |
+          echo "This step will be replaces with terraform plan for the $ENV environment"

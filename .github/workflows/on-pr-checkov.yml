@@ -1,0 +1,37 @@
+name: checkov
+run-name: Checkov - core-infra
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'core-infra/**'
+  pull_request:
+    paths:
+      - 'core-infra/**'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Checkov GitHub Action
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: core-infra
+          output_format: cli,sarif
+          output_file_path: console,results.sarif
+
+      - name: Upload SARIF file
+        uses: github/codeql-action/upload-sarif@v3
+
+        if: success() || failure()
+        with:
+          sarif_file: results.sarif

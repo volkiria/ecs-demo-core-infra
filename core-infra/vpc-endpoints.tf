@@ -10,8 +10,8 @@ data "aws_subnets" "vpce_subnets" {
 }
 
 resource "aws_security_group" "vpc_endpoints_default" {
-  for_each = var.vpcs
-
+  for_each = local.vpcs_endpoints_iterator
+  # checkov:skip=CKV2_AWS_5: The SG is attached to ENIs of VPC endpoints if those are enabled. The SG will not be created if VPCEs are disabled
   name        = "${var.environment}-${each.value.vpc_base_name}-vpc-endpoints-default"
   description = "Allow HTTPS from within the ${each.value.vpc_base_name} VPC to use interface VPC endpoints in the same VPC"
   vpc_id      = module.vpc[each.key].vpc_id
@@ -22,7 +22,7 @@ resource "aws_security_group" "vpc_endpoints_default" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "core_https_from_vpc" {
-  for_each = var.vpcs
+  for_each = local.vpcs_endpoints_iterator
 
   security_group_id = aws_security_group.vpc_endpoints_default[each.key].id
   description       = "HTTPS from core VPC CIDR"
@@ -33,7 +33,9 @@ resource "aws_vpc_security_group_ingress_rule" "core_https_from_vpc" {
 }
 
 module "endpoints" {
-  source   = "terraform-aws-modules/vpc/aws//modules/vpc-endpoints"
+  source = "terraform-aws-modules/vpc/aws//modules/vpc-endpoints"
+  # checkov:skip=CKV_TF_1: The versions are confirmed as an acceptable option
+  version  = "v6.9.0"
   for_each = local.vpcs_endpoints_iterator
 
   vpc_id             = module.vpc[each.key].vpc_id

@@ -2,14 +2,15 @@ region           = "eu-west-1"
 environment      = "test"
 environment_type = "nonprod"
 application      = "core-infra"
+tags = {
+  "Application"     = "core-infra",
+  "Purpose"         = "demo"
+  "EnvironmentType" = "nonprod"
+}
+
 
 # VPC
-
 disable_vpces = true
-tags = {
-  "Application" = "core-infra",
-  "Purpose"     = "demo"
-}
 
 vpcs = {
   core = {
@@ -79,7 +80,7 @@ vpcs = {
 # ECS
 
 ecs_cluster_base_name           = "core-cluster"
-container_insights              = "disabled"
+container_insights              = "enabled"
 ephemeral_storage_kms_key_alias = "ecs-test-key"
 managed_storage_kms_key_alias   = "ecs-test-key"
 ecs_exec_kms_key_alias          = "ecs-test-key"
