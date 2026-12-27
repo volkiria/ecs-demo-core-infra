@@ -1,5 +1,5 @@
-name: on-pr-tf-plan-core-infra
-run-name: On PR - TF Plan - core-infra
+name: on-pr-tf-plan-test-core-infra
+run-name: On PR - TF Plan Test - core-infra
 on:
   pull_request:
     branches: [ "main" ]
@@ -21,7 +21,7 @@ jobs:
     environment: test-plan
     steps:
       - uses: actions/checkout@v6
-      - name: Terraform Validate
+      - name: Terraform Validate Test
         uses: dflook/terraform-validate@v3.1.3
         with:
           path: core-infra
@@ -37,9 +37,9 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           role-to-assume: ${{ vars.OIDC_IAM_ROLE }}
-          role-session-name: pr-test-session
+          role-session-name: onpr-plan-test-session
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Terraform Plan
+      - name: Terraform Plan Test
         uses: dflook/terraform-plan@v3.1.3
         with:
           path: core-infra
