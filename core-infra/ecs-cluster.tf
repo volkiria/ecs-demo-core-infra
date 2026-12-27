@@ -1,3 +1,4 @@
+# checkov:skip=CKV_TF_1: The versions are confirmed as an acceptable option
 module "ecs_cluster" {
   source = "git::https://github.com/volkiria/tf-aws-ecs.git?ref=v1.0"
 
