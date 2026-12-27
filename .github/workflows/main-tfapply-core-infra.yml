@@ -23,8 +23,6 @@ jobs:
   terraform-plan:
     runs-on: ubuntu-latest
     environment: test-plan
-    outputs:
-      plan_path: ${{ steps.tfplan.outputs.plan_path }}
     steps:
       - uses: actions/checkout@v6
       - name: Configure aws credentials
@@ -40,7 +38,6 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-      # The plan file can contain sensitive values: keep it only briefly
       - name: Upload plan
         uses: actions/upload-artifact@v4
         with:
@@ -55,18 +52,11 @@ jobs:
     needs: terraform-plan
     steps:
       - uses: actions/checkout@v6
-      # A single uploaded file is stored without its folders, so download it
-      # into the folder plan_path points to, to put it back at plan_path
-      - name: Get plan folder
-        id: plandir
-        env:
-          PLAN_PATH: ${{ needs.terraform-plan.outputs.plan_path }}
-        run: echo "dir=$(dirname "$PLAN_PATH")" >> "$GITHUB_OUTPUT"
       - name: Download plan
         uses: actions/download-artifact@v4
         with:
           name: core-infra-tfplan
-          path: ${{ steps.plandir.outputs.dir }}
+          path: core-infra
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
@@ -79,6 +69,5 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-          plan_path: ${{ steps.plandir.outputs.dir }}
-          # The plan is approved through the test environment's protection rules
+          plan_path: core-infra
           auto_approve: true
