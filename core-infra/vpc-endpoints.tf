@@ -9,7 +9,7 @@ data "aws_subnets" "vpce_subnets" {
   }
 }
 
-# checkov:skip=CKV_TF_1: The versions are confirmed as an acceptable option
+# checkov:skip=CKV2_AWS_5: The SG is attached to ENIs of VPC endpoints if those are enabled. The SG will not be created if VPCEs are disabled
 resource "aws_security_group" "vpc_endpoints_default" {
   for_each = local.vpcs_endpoints_iterator
 
@@ -34,7 +34,8 @@ resource "aws_vpc_security_group_ingress_rule" "core_https_from_vpc" {
 }
 
 module "endpoints" {
-  source   = "terraform-aws-modules/vpc/aws//modules/vpc-endpoints"
+  source = "terraform-aws-modules/vpc/aws//modules/vpc-endpoints"
+  # checkov:skip=CKV_TF_1: The versions are confirmed as an acceptable option
   version  = "v6.9.0"
   for_each = local.vpcs_endpoints_iterator
 
