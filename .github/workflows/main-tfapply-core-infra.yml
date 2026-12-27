@@ -79,6 +79,6 @@ jobs:
           path: core-infra
           var_file: core-infra/var-files/${{ vars.ENV }}.tfvars
           backend_config_file: core-infra/var-files/${{ vars.ENV }}.backend.tfvars
-          plan_path: ${{ PLAN_PATH }}
+          plan_path: ${{ steps.plandir.outputs.dir }}
           # The plan is approved through the test environment's protection rules
           auto_approve: true
