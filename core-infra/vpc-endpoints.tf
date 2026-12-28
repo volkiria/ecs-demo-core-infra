@@ -1,5 +1,5 @@
 locals {
-  vpcs_endpoints_iterator = var.disable_vpces ? {} : var.vpcs
+  vpcs_endpoints_iterator = var.enable_vpces ? var.vpcs : {}
 }
 
 data "aws_subnets" "vpce_subnets" {
@@ -81,6 +81,24 @@ module "endpoints" {
       subnet_ids          = data.aws_subnets.vpce_subnets.ids
       tags                = { Name = "secretsmanager-vpc-endpoint-in" }
     },
+    kms = {
+      service             = "kms"
+      private_dns_enabled = true
+      subnet_ids          = data.aws_subnets.vpce_subnets.ids
+      tags                = { Name = "kms-vpc-endpoint-in" }
+    },
+    ssm = {
+      service             = "ssm"
+      private_dns_enabled = true
+      subnet_ids          = data.aws_subnets.vpce_subnets.ids
+      tags                = { Name = "ssm-vpc-endpoint-in" }
+    },
+    ssmmessages = {
+      service             = "ssmmessages"
+      private_dns_enabled = true
+      subnet_ids          = data.aws_subnets.vpce_subnets.ids
+      tags                = { Name = "ssm-vpc-endpoint-in" }
+    },
     logs = {
       service             = "logs"
       private_dns_enabled = true
@@ -89,6 +107,5 @@ module "endpoints" {
     },
   }
 
-  tags = {
-  }
+  tags = var.tags
 }

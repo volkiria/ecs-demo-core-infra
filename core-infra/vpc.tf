@@ -9,7 +9,7 @@ module "vpc" {
   public_subnets           = each.value.public_subnets
   private_subnets          = each.value.private_subnets
   tgw_subnets              = each.value.tgw_subnets
-  tgw_map                  = each.value.tgw_map
+  tgw_map                  = local.tgw_map
   tags                     = merge(var.tags, each.value.tags)
   disable_internet_gateway = each.value.disable_internet_gateway
   enable_regional_nat      = each.value.enable_regional_nat
