@@ -26,7 +26,7 @@ resource "aws_kms_key" "ecs_key" {
         Sid    = "Allow administration of the key"
         Effect = "Allow"
         Principal = {
-          AWS = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/iriskacb", "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/github-role"]
+          AWS = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/key_admin", "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/github-role"]
         },
         Action = [
           "kms:ReplicateKey",
