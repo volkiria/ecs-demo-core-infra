@@ -29,17 +29,25 @@ variable "vpcs" {
       az                 = string
       tags               = optional(map(string), {})
     })), {})
-    tgw_map = optional(map(object({
-      tgw_id  = string
-      default = optional(bool, false)
-    })), {})
-
     tags = optional(map(string), {})
   }))
 }
 
-variable "disable_vpces" {
+variable "enable_vpces" {
   description = "The flag to disable the creation of VPCEs while having them configured (intended for the DR site)"
+  type        = bool
+  default     = false
+}
+
+variable "tgw_id" {
+  description = "The ID of the existing TGW to be used as the default TGW for the site. If enable_site_tgw is set to true, thsi will take preference and tgw_id defined with this variable will be ignored."
+  type        = string
+  default     = null
+}
+
+
+variable "enable_site_tgw" {
+  description = "The flag to enables the creation of TGW for the site/environment and creation of attachments"
   type        = bool
   default     = false
 }

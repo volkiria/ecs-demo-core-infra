@@ -17,7 +17,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "ecs_exec_logs" {
   bucket = aws_s3_bucket.ecs_exec_logs[0].bucket
   rule {
     apply_server_side_encryption_by_default {
-      kms_master_key_id = data.aws_kms_key.ecs_exec_kms_key.arn
+      kms_master_key_id = local.ecs_exec_kms_key
       sse_algorithm     = "aws:kms"
     }
   }
@@ -51,7 +51,7 @@ resource "aws_cloudwatch_log_group" "ecs_exec_logs" {
   name              = "${local.ecs_cluster_name}-exec-logs-${var.region}"
   log_group_class   = "STANDARD"
   retention_in_days = 1
-  kms_key_id        = var.ecs_exec.kms_key_id
+  kms_key_id        = local.ecs_exec_kms_key
 
   tags = merge(var.tags, {
     Name = "${local.ecs_cluster_name}-exec-logs-${var.region}"
